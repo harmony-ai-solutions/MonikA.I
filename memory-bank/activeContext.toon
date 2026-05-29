@@ -1,0 +1,51 @@
+===
+CURRENT_FOCUS
+===
+Initial Memory Bank creation for MonikA.I repo
+Repo added to workspace alongside MonikaModDev for integrated development
+Understanding the full codebase structure and MAS integration points
+
+===
+RECENT_CHANGES
+===
+N/A  Memory bank created during initial repo analysis
+
+===
+NEXT_STEPS
+===
+- Review codebase for potential improvements and issues
+- Consider migrating to newer TTS engines if Coqui models deprecate
+- Evaluate Playwright-free backend connection options for better reliability
+- Review TCP protocol fragility and consider structured message format
+- Potential consolidation of duplicated code between chat TTS and voicing.py
+
+===
+ACTIVE_DECISIONS
+===
+Memory bank uses TOON format as primary per rules preference
+TOON files created alongside .md for compatibility  same as MonikaModDev pattern
+Architect mode only  no code changes yet
+
+===
+IMPORTANT_PATTERNS
+===
+- Two-process architecture: Python 3.9 backend  RenPy Python 2.7 frontend
+- TCP socket IPC with delimiter-based protocol
+- Browser automation for AI backend interaction  visible Firefox
+- Probabilistic emotion engine drives sprite expressions
+- NLI classifier handles both emotion and action classification from one model
+- monika.yaml defines AI character persona for both backend types
+
+===
+LEARNINGS
+===
+- monikai_emotions engine is sophisticated: 24 emotions with probabilistic transitions
+- Emotion payload format sentence|||emotion&&& enables per-line sprite variation
+- Action system disabled by default  persistent._use_monikai_actions default False
+- play_game action commented out to avoid over-triggering
+- Legacy text_emotion.py uses separate model  main.py now uses unified NLI approach
+- voicing.py is a standalone TTS server on separate port  runs independently
+- TTS model initialization happens at import time  slow startup
+- Login screen writes config.json  main.py reads from CONFIG dict
+- Step counter in chat protocol enables audio overlap management
+- CRITICAL: The socket is set non-blocking briefly at startup to absorb optional pings

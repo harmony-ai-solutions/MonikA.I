@@ -1,0 +1,87 @@
+===
+TECHNOLOGIES
+===
+Python 3.9
+RenPy 6.99.12.4  via MAS DDLC submod
+Playwright  browser automation for AI backends
+Tkinter  login screen UI
+PyTorch  ML model runtime
+Transformers  HuggingFace NLI classification
+OpenAI Whisper  speech-to-text
+Coqui-AI TTS  YourTTS XTTS voice synthesis
+Tortoise-TTS  alternative TTS engine
+simpleaudio  audio playback
+speech_recognition  microphone capture
+PyYAML  config parsing
+NumPy  audio data processing
+
+===
+DEVELOPMENT_SETUP
+===
+OS: Windows 10/11 primary
+IDE: VS Code
+CLI: Git Bash
+Python env: virtual environment recommended
+GPU: CUDA supported for TTS and classification
+
+===
+KEY_DEPENDENCIES
+===
+Python packages:
+  torch torchvision torchaudio  ML runtime
+  transformers  HuggingFace pipeline
+  playwright  browser automation   requires browsers install
+  TTS  Coqui-AI TTS library
+  tortoise-tts-fast  fast Tortoise inference
+  whisper-openai  STT
+  simpleaudio  WAV playback
+  PyYAML  YAML parsing
+  numpy  array ops
+  SpeechRecognition  microphone
+  PyAudio  audio I/O
+  voicefixer  audio enhancement for Tortoise
+
+Bundled:
+  scripts/.models.json  Coqui TTS model registry
+
+===
+CONSTRAINTS
+===
+- Must not break MAS/DDLC base game
+- Two-process design means RenPy must outlive Python backend launch
+- CPU-only mode may be very slow for TTS and classifiers
+- Coqui TTS requires the COQUI_TOS_AGREED env var
+- Playwright browser must be visible  cannot run headless for UI automation
+- Separate TTS server on port 12344 avoids conflict with main chat port 12346
+- Browser automation may fail if AI backend not started before connection
+- RenPy Python 2.7 limited  all heavy compute runs in Python 3.9 backend
+- IPC relies on simple TCP  no structured protocol  error-prone
+
+===
+TOOLS
+===
+scripts/login_screen.py    Configuration UI
+scripts/play_tts.py         TTS playback orchestrator
+scripts/tts_api.py          Coqui TTS API wrapper
+scripts/new_tts_infer.py    Spectrogram inference
+scripts/text_emotion.py     Legacy emotion classifier
+scripts/utils.py            Print suppressor
+
+===
+SCRIPTS_BATCH
+===
+run.bat         Launch the application
+startup.bat     Alternative startup
+update.bat      Update helper
+voice.bat       Launch voice-only mode
+debug scripts/  Test scripts for various components
+
+===
+SUBMOD_FILES
+===
+monikai_header.rpy   Submod registration
+monikai_chat.rpy     Core engine  emotions chat loop
+monikai_actions.rpy  Action label implementations
+monikai_buttons.rpy  UI screens settings pane
+monikai_topics.rpy   Intro scripted events
+monikai_voicing.rpy  TTS renpy.say hook

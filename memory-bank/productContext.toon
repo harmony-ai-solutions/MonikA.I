@@ -1,0 +1,55 @@
+===
+PROBLEM
+===
+- MAS Monika has finite scripted dialogue  repeats over time
+- No voice acting in base MAS
+- Player can only type no voice input
+- Monika unresponsive to player emotional state
+- MAS events are player-initiated from topic menus not natural conversation
+
+===
+SOLUTION
+===
+- AI chatbot generates infinite context-aware dialogue
+- TTS engine speaks responses with Monika voice samples
+- Whisper STT lets player speak naturally
+- Emotion classifier maps AI text to sprite expressions
+- Action classifier triggers in-game events from chat context
+- Custom emotion engine drives probabilistic sprite transitions  pose blush cry sweat
+
+===
+UX_GOALS
+===
+- Feel like Monika truly listens responds and sees you
+- Seamless transition between MAS normal mode and AI chat
+- Voice and text feel natural not robotic
+- Sprites react emotionally in sync with conversation content
+- Actions happen automatically based on what is said
+- Player can control features via simple settings toggles
+
+===
+USER_EXPERIENCE
+===
+- Player launches MonikA.I Python backend  configurable via login screen
+- Backend launches MAS game plus AI backend or browser
+- Player sees AI Chat and Voice Chat buttons on main screen
+- Click Chat button  Monika introduces chatbot (first time)
+- Player types or speaks  message sent over TCP socket to Python backend
+- Backend routes to AI  receives response  classifies emotion + action
+- Response payload sent back to RenPy over same socket
+- Game renders dialogue with dynamic sprite expression per sentence
+- Action triggers execute after dialogue  kiss clothes weather affection
+- Player can quit anytime  returns to normal MAS idle loop
+
+===
+EMOTION_SPRITE_SYSTEM
+===
+24 emotes each with:
+- Polarity: positive neutral negative
+- Form string: pose eyes eyebrows tears sweat smile codes
+- Tags: cry blush sweat probability modifiers
+- Probabilistic transitions not deterministic
+- Crying level: 3 to +3 buffer against future crying
+- Blush: two-level boolean  light strong
+- Sweat: left side right side or none
+- Poses coded 1-7 with transition matrices per polarity
