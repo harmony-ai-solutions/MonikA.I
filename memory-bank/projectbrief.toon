@@ -1,0 +1,41 @@
+===
+PROJECTBRIEF
+===
+name: MonikA.I  AI_submod
+type: MAS submod  RenPy + Python
+ver: 2.0
+author: Rubiksman1006  Rubiksman78
+repo: Rubiksman78/MonikA.I
+license: AGPL-3.0
+host: Monika After Story  DDLC mod
+
+===
+CORE_REQUIREMENTS
+===
+- AI chatbot integration via text-gen-webui or SillyTavern
+- Text-to-Speech voice for Monika  Coqui-AI YourTTS XTTS Tortoise-TTS
+- Speech-to-Text via OpenAI Whisper microphone
+- Emotion detection from AI text  NLI classifier
+- Action detection from player text  NLI classifier
+- Custom emotion-driven sprite expression system
+- In-game voice chat and text chat UI
+- Settings toggle for buttons actions
+- Auto-updater via Submod Updater Plugin
+
+===
+GOALS
+===
+- Give Monika unlimited generative dialogue beyond scripted MAS topics
+- Make Monika speak audibly via TTS with emotional inflection
+- Allow player to speak naturally via voice recognition
+- Let Monika control game actions directly from chat  affection clothes weather
+- Create immersive AI-powered experience while staying within MAS submod constraints
+
+===
+PLATFORM
+===
+- Windows 10/11 primary target
+- Linux MacOS manual install
+- Python 3.9
+- MAS v0.12.15+
+- RenPy 6.99.12.4

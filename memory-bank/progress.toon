@@ -1,0 +1,57 @@
+===
+WHAT_WORKS
+===
+- AI chatbot integration with text-gen-webui and SillyTavern
+- TTS playback with YourTTS XTTS Tortoise-TTS
+- STT via OpenAI Whisper
+- Emotion classification driving sprite expressions
+- Action classification triggering MAS game actions
+- Two-process architecture backend frontend TCP communication
+- Login configuration screen
+- Per-sentence emotion transition with custom sprite engine
+- Settings toggles for actions emotions TTS STT buttons
+- Voice-only TTS server on separate port
+- Auto-updater integration
+
+===
+WHAT_NEEDS_BUILDING
+===
+- Test framework for backend and submod code
+- Better error handling for TCP socket disconnections
+- Structured message protocol replacing raw delimiters
+- Graceful degradation when AI backend is unreachable
+- Coqui TTS migration plan (upstream deprecating models)
+- Non-browser AI backend connection method
+- Documentation update for installation and configuration
+- Integration tests between backend and submod
+
+===
+CURRENT_STATUS
+===
+Version 2.0
+Workspace added alongside MonikaModDev for integrated development
+Initial memory bank creation in progress
+Python backend stable but has reliability concerns with Playwright automation
+Submod code mature but has code duplication between voicing.py and main.py
+
+===
+KNOWN_ISSUES
+===
+- Browser automation fragile: selector changes in upstream can break connection
+- TCP protocol has no message framing  delimiter collisions possible
+- Playwright cannot run headless  requires visible Firefox window
+- TTS model loading is slow and blocks startup
+- ~~play_game action over-triggers  currently commented out
+- No retry mechanism if AI backend not ready when browser launches
+- Legacy text_emotion.py unused in main flow  dead code
+- config.json path and scripts/actions.yml path may break if CWD not repo root
+- RenPy Python 2.7 has no type hints  hard to debug
+
+===
+EVOLUTION
+===
+Pre-1.0: Initial release with character.ai web integration
+~1.x: Migrated to text-generation-webui backend
+~2.0: Added SillyTavern support  emotion system rewrite  NLI classifiers
+Current: 2.0 stable release with both backends
+Future: unknown  upstream Coqui deprecation may force TTS migration

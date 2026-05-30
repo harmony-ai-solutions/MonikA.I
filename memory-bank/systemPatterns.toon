@@ -1,0 +1,106 @@
+===
+ARCHITECTURE
+===
+Two-process architecture: Python backend + RenPy frontend (MAS submod)
+Communication via TCP sockets on localhost
+
+===
+PROCESS_BOUNDARY
+===
+Python process (main.py):
+  - Login screen  config Tkinter
+  - TCP server on 127.0.0.1:12346
+  - AI backend browser automation Playwright
+  - TTS engine Coqui/Tortoise
+  - STT engine Whisper
+  - NLI classifiers  emotion + action
+  - Separate TTS server on port 12344 (voicing.py)
+
+RenPy process (MAS game):
+  - Submod loaded from game/Submods/AI_submod/
+  - TCP client connects to Python backend
+  - Custom emotion engine  monikai_emotions class
+  - Overlays  buttons screens
+  - MonikaVoice hooks into renpy.say
+
+===
+DATA_FLOW
+===
+Player input  RenPy GUI  TCP socket  Python main.py
+Python main.py  AI backend  response text
+Python main.py  emotion classifier  action classifier
+Python main.py  TTS engine  audio playback
+Python main.py  TCP socket  RenPy
+RenPy  monikai_get_actions  emotion sprite  action label
+
+===
+COMMUNICATION_PROTOCOL
+===
+Text over TCP:
+  chat: msg/g{step}
+    msg: player message or begin_record  QUIT
+    step: integer step counter
+  response: payload/g{action_key}
+    payload: sentence|||emotion&&&sentence|||emotion...
+    action_key: action class key  compliment goodbye normal_chat etc
+  voicing: plain text over port 12344
+  STT handshake: server sends  yes  or  no  after begin_record
+
+===
+MODULES
+===
+
+Python backend:
+  main.py                   Entry  server loop  browser AI TTS STT init
+  scripts/login_screen.py   Tkinter config UI  writes config.json
+  scripts/play_tts.py       TTS playback  YourTTS XTTS Tortoise
+  scripts/tts_api.py        Coqui TTS API wrapper  my_TTS subclass
+  scripts/new_tts_infer.py  Spectrogram inference helper
+  scripts/text_emotion.py   Legacy emotion classifier  michellejieli model
+  scripts/utils.py          HiddenPrints helper
+  voicing.py                Standalone TTS server  port 12344
+  monika.yaml               Character definition for AI backend
+  actions.yml               Action classification labels
+
+MAS submod (RenPy):
+  game/Submods/AI_submod/monikai_header.rpy    Submod registration  updater
+  game/Submods/AI_submod/monikai_chat.rpy       Core chat logic emotion engine
+  game/Submods/AI_submod/monikai_actions.rpy    Action handler labels
+  game/Submods/AI_submod/monikai_buttons.rpy    UI buttons  settings screen
+  game/Submods/AI_submod/monikai_topics.rpy     Scripted topics  intro
+  game/Submods/AI_submod/monikai_voicing.rpy    TTS voicing hook  renpy.say wrapper
+
+===
+EMOTION_ENGINE
+===
+monikai_emotions class:
+  - add emotion with name polarity form tags
+  - express emote  evaluate form string:
+    - # = random pose from transition matrix
+    - ##123# = fixed pose override
+    - ; = feature separator  pose eyes eyebrows smile
+    - * = blush cry sweat evaluation
+    - , = random choice in slot
+    - : = random permutation between formats
+  - Probabilistic state machine:
+    - Blushing  independent 2-level boolean  probability based on tags
+    - Crying  3+3 level counter  drift toward 0  anticry buffer
+    - Sweating 3-state left/right/none
+    - Pose transitions  valid matrix per polarity
+
+===
+BACKEND_SUPPORT
+===
+text-gen-webui:
+  - Browser UI automation via Playwright Firefox
+  - Input: page.fill textarea  click Generate button
+  - Output: wait for stop button  read message-body
+  - URL: http://127.0.0.1:7860
+
+SillyTavern:
+  - Browser UI automation via Playwright
+  - Input: fill send_textarea  click send_but
+  - Output: wait for .mes_stop  read .mes_text p elements
+  - URL: http://127.0.0.1:8000
+
+Both routes use character definition from monika.yaml
