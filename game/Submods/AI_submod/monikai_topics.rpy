@@ -14,13 +14,50 @@ label monika_torch:
     m 5hub "I hope that helps!"
     return
 
-# If there is a bug in the submod
+# If there is a bug in the submod / connection lost
 label monika_server_crashed:
-    m 2dkp "Oh sorry [player], it seems that there is a bug somewhere."
-    m 4eka "I will try to fix it as soon as possible."
-    m 1ekb "Let's talk again later, I'm sorry sweetheart."
-    jump close_AI
-    return
+    # Graceful reconnection: attempt 3 reconnects with 2-second delays
+    m 2rkc "Oh no, it seems I lost my connection..."
+    m 4eka "Don't worry [player], let me try to reconnect."
+
+    $ harmony_reconnect_attempts = 3
+    $ harmony_reconnected = False
+
+    while harmony_reconnect_attempts > 0 and not harmony_reconnected:
+        $ harmony_reconnect_attempts -= 1
+
+        m 1rsc "Attempting to reconnect... [harmony_reconnect_attempts+1] tries remaining.{nw}"
+
+        # Non-blocking pause -- allows screen to update
+        $ renpy.pause(2.0, hard=True)
+
+        # Attempt reconnection
+        python:
+            try:
+                clientSocket.close()
+            except:
+                pass
+            try:
+                clientSocket = socket(AF_INET, SOCK_STREAM)
+                clientSocket.connect(ADDR)
+                monikai_no_server = False
+                harmony_link_connected = True
+                harmony_reconnected = True
+            except:
+                pass
+
+    if harmony_reconnected:
+        # Success -- send a welcome-back ping to the bridge
+        m 1hub "I'm back! The connection is restored, [player]!"
+        $ send_simple("chatbot/m")
+        jump monika_chatting_text
+    else:
+        # All attempts failed -- fall back to the original behavior
+        m 2dkp "I'm sorry [player], I couldn't reconnect."
+        m 4eka "Please check if the Harmony Link bridge is running."
+        m 1ekb "Let's try again later, okay?"
+        $ harmony_link_connected = False
+        jump close_AI
 
 # Introduce the chatbot
 label monika_AI_intro:

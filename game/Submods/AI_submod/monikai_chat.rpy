@@ -405,6 +405,7 @@ init 5 python:
     if persistent._show_monikai_buttons:
         AIButton()
         AIVoiceButton()
+        harmony_status_button()
 
 define step = 0
 
@@ -561,6 +562,17 @@ label monikai_get_actions:
 
     # 1. Receive the message from the server.
     $ message_received = receiveMessage()
+
+    # 1a. Handle VOICE command (TTS audio playback on mvoice channel)
+    if message_received.startswith("VOICE:"):
+        $ voice_path = message_received[6:]
+        $ renpy.music.play(voice_path, channel="mvoice", loop=False)
+        $ message_received = receiveMessage()
+
+    # 1b. Handle STATUS command (connection state updates)
+    if message_received.startswith("STATUS:"):
+        $ harmony_link_connected = (message_received == "STATUS:connected")
+        $ message_received = receiveMessage()
 
     # 2. Check for a server error message first.
     if message_received == "server_error":

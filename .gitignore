@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+libs/
+
+# Pytest
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Generated audio
+coquiai_audios/
+tortoise_audios/
+game/Submods/AI_submod/audio/*.wav
+game/Submods/AI_submod/audio/*.mp3
+game/Submods/AI_submod/audio/*.ogg
+
+# Bridge logs
+logs/
+*.log
+
+# Local config overrides
+config/local.*
+
+# Agent / tool artifacts
+.roo/
+.current_work/
+.planning/
+memory-bank/

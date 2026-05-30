@@ -1,0 +1,85 @@
+# Harmony Link Bridge Configuration
+harmony_link:
+  # WebSocket endpoint for Harmony Link Event Server
+  ws_endpoint: "ws://127.0.0.1:28080"
+  # HTTP fallback endpoint
+  http_endpoint: "http://127.0.0.1:28080"
+  # Connection mode: "websocket" or "http"
+  connection_mode: "websocket"
+  # Entity ID configured in Harmony Link for Monika
+  entity_id: "monika"
+  # User entity ID
+  user_entity_id: "user"
+  # WebSocket receive buffer size
+  ws_buffer_size: 8192000
+  # Reconnection settings
+  reconnect_attempts: 5
+  reconnect_delay_seconds: 2
+
+tcp_server:
+  # TCP server settings (must match RenPy submod expectations)
+  host: "127.0.0.1"
+  port: 12346
+  buffer_size: 8096
+  # Maximum concurrent RenPy clients (typically 1)
+  max_clients: 1
+
+tts:
+  # Enable TTS via Harmony Link
+  enabled: true
+  # Audio output directory for received TTS files
+  audio_output_dir: "harmony_tts_cache"
+  # TTS output type: "file" or "binary"
+  output_type: "file"
+
+stt:
+  # Enable STT via Harmony Link
+  enabled: true
+  # Microphone settings
+  sample_rate: 16000
+  channels: 1
+  bit_depth: 16
+  # Recording timeout in seconds (simple mode)
+  record_timeout: 10
+  # VAD configuration
+  vad_enabled: false
+  vad_auto_detect: true
+
+emotion:
+  # Enable emotion mapping from Harmony Link Ekman8 to MonikA.I 24-emotion
+  enabled: true
+
+action:
+  # Enable action classification
+  enabled: true
+  # Classification mode:
+  #   "auto"  - Try RAG first, fall back to regex (default, recommended)
+  #   "rag"   - Use Harmony Link RAG only, return normal_chat if unavailable
+  #   "regex" - Use local regex patterns only, never contact RAG
+  mode: "auto"
+  # Path to actions config (reuse existing)
+  actions_file: "actions.yml"
+  # RAG-specific settings (only used when mode is "auto" or "rag")
+  rag:
+    # Timeout in seconds for RAG requests (sync and match)
+    timeout: 5.0
+    # Minimum similarity score (0.0-1.0) to accept a RAG match
+    confidence_threshold: 0.5
+    # Whether to re-sync actions to RAG on WebSocket reconnection
+    resync_on_reconnect: true
+
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  # Log to file
+  file: "harmony_bridge.log"
+  # Console output
+  console: true
+
+startup:
+  # Launch DDLC automatically
+  launch_game: true
+  # Game executable path (relative or absolute)
+  game_path: ""
+  # Show startup GUI config (set false for headless)
+  show_config_gui: false

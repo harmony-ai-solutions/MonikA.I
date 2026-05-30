@@ -1,0 +1,3 @@
+# Harmony Link Bridge Dependencies
+websockets>=12.0
+pyyaml>=6.0
